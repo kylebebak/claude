@@ -1,0 +1,21 @@
+# ignore everything
+*
+
+# except
+!/.gitignore
+
+!/CLAUDE.md
+!/settings.json
+
+!/commands/
+!/commands/*
+!/commands/**
+!/skills/
+!/skills/*
+!/skills/**
+!/rules/
+!/rules/*
+!/rules/**
+
+# On MacOS these get created in subdirectories, e.g. in `commands`, and must be "reignored"
+.DS_Store
