@@ -1,6 +1,6 @@
 ## Code intelligence
 
-Prefer LSP over rg/grep/glob/read for code navigation:
+`pyright-lsp` and `typescript-lsp` plugins are installed, as are the `pyright-langserver` and `typescript-language-server` executables, under `~/.nvm/current/bin`. Prefer LSP over rg/grep/glob/read for code navigation:
 
 - `goToDefinition` / `goToImplementation` to jump to source
 - `findReferences` to see all usages across the codebase
@@ -14,6 +14,10 @@ Before renaming or changing a function signature, use `findReferences` to find a
 Use rg/grep/glob only for text/pattern searches (comments, strings, config values) where LSP doesn't help. Prefer `rg` over `grep` (it's faster).
 
 When writing code, if specifically asked to check type errors or missing imports, use LSP diagnostics to do so.
+
+### `typescript-language-server` quirk: warm the workspace first
+
+`typescript-language-server` lazy-loads the project graph. The first `findReferences` after server start only sees files `tsserver` has already opened, so it can return a misleadingly small result (often only hits inside the queried file). Before trusting a `findReferences` result on a TS/TSX/JS/JSX file, prime the workspace once per session with a cross-file query (`workspaceSymbol` is cheap and sufficient) then run `findReferences`. `pyright` does not need this.
 
 ## Python code style
 
