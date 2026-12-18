@@ -1,0 +1,20 @@
+{
+  "name": "local",
+  "owner": {
+    "name": "kyle"
+  },
+  "plugins": [
+    {
+      "name": "ty-lsp",
+      "description": "Python language server (ty, via uvx) for type checking and code intelligence",
+      "version": "1.0.0",
+      "source": "./plugins/ty-lsp"
+    },
+    {
+      "name": "tsgo-lsp",
+      "description": "TypeScript/JavaScript language server (TypeScript 7 native, tsc --lsp, via npx)",
+      "version": "1.0.0",
+      "source": "./plugins/tsgo-lsp"
+    }
+  ]
+}

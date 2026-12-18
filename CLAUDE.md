@@ -1,6 +1,6 @@
 ## Code intelligence
 
-`pyright-lsp` and `typescript-lsp` plugins are installed, as are the `pyright-langserver` and `typescript-language-server` executables, under `~/.nvm/current/bin`. Prefer LSP over rg/grep/glob/read for code navigation:
+Two local LSP plugins are installed, both defined in `~/.claude/local-marketplace` and run without a global install: `ty-lsp` for Python (`uvx ty server`) and `tsgo-lsp` for TS/JS (TypeScript 7's native server, `npx --yes --package=typescript@7 tsc --lsp --stdio`). Prefer LSP over rg/grep/glob/read for code navigation:
 
 - `goToDefinition` / `goToImplementation` to jump to source
 - `findReferences` to see all usages across the codebase
@@ -15,9 +15,9 @@ Use rg/grep/glob only for text/pattern searches (comments, strings, config value
 
 When writing code, if specifically asked to check type errors or missing imports, use LSP diagnostics to do so.
 
-### `typescript-language-server` quirk: warm the workspace first
+### TypeScript LSP: warm the workspace first
 
-`typescript-language-server` lazy-loads the project graph. The first `findReferences` after server start only sees files `tsserver` has already opened, so it can return a misleadingly small result (often only hits inside the queried file). Before trusting a `findReferences` result on a TS/TSX/JS/JSX file, prime the workspace once per session with a cross-file query (`workspaceSymbol` is cheap and sufficient) then run `findReferences`. `pyright` does not need this.
+The old `typescript-language-server` lazy-loaded the project graph: the first `findReferences` after server start only saw files already opened, so it could return a misleadingly small result (often only hits inside the queried file). It's unverified whether the TS 7 native server (`tsgo-lsp`) has the same behavior, so keep the precaution: before trusting a `findReferences` result on a TS/TSX/JS/JSX file, prime the workspace once per session with a cross-file query (`workspaceSymbol` is cheap and sufficient) then run `findReferences`.
 
 ## Python code style
 

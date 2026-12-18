@@ -7,6 +7,10 @@
 !/CLAUDE.md
 !/settings.json
 
+!/local-marketplace/
+!/local-marketplace/*
+!/local-marketplace/**
+
 !/commands/
 !/commands/*
 !/commands/**
