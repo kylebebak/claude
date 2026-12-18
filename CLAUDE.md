@@ -15,10 +15,6 @@ Use rg/grep/glob only for text/pattern searches (comments, strings, config value
 
 When writing code, if specifically asked to check type errors or missing imports, use LSP diagnostics to do so.
 
-### TypeScript LSP: warm the workspace first
-
-The old `typescript-language-server` lazy-loaded the project graph: the first `findReferences` after server start only saw files already opened, so it could return a misleadingly small result (often only hits inside the queried file). It's unverified whether the TS 7 native server (`tsgo-lsp`) has the same behavior, so keep the precaution: before trusting a `findReferences` result on a TS/TSX/JS/JSX file, prime the workspace once per session with a cross-file query (`workspaceSymbol` is cheap and sufficient) then run `findReferences`.
-
 ## Python code style
 
 - Don't prefix vars or methods with `_` to indicate that they're "private"
